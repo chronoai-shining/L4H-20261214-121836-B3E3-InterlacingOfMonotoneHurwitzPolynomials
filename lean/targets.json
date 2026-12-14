@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bf4f04f6d8419de96645f7e5e37785d06424cb62648a7340d02682895c3df07a",
-      "source": {
-        "revision": "b214b4a17bf415f7d334354a188ffba005b893e5",
-        "path": "README.md",
-        "sha256": "b823d167ab183583ad9e118af1d5b8cce47dd5f8306b626c9db794a5609dfdad",
-        "authors": [
-          "Xavier Coulter",
-          "Norman Do"
-        ],
-        "locator": "Section 4.3, p. 32, Conjecture 4.22 and the definition of interlacing immediately preceding it.",
-        "prior_credit": "Coulter and Do proposed the full conjecture and reported numerical checks. Their earlier work with Ellena Moskovsky posed interlacing conjectures for the t-monotone family."
-      },
       "reading": {
         "en": {
           "statement": "For each $i\\in\\{1,\\ldots,n\\}$, conjecturally the polynomial $P(t)=\\vec H^{(bt)}_{g,n}(\\boldsymbol\\mu)$ interlaces $Q(t)=\\vec H^{(bt)}_{g,n}(\\boldsymbol\\mu+\\mathbf e_i)$. Here $\\mathbf e_i$ increments only the $i$th entry.\n\nInterlacing means that $P$ is constant (including zero) and $Q$ has degree one, or that for some integer $d\\ge1$, $P$ and $Q$ have degrees $d$ and $d+1$ and all their roots are real. In the second case, their roots $a_1\\le\\cdots\\le a_d$ and $z_1\\le\\cdots\\le z_{d+1}$, listed with multiplicity, satisfy\n$$z_j\\le a_j\\le z_{j+1}\\qquad (1\\le j\\le d).$$\n\nFor a profile $\\boldsymbol\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$, let $k=|\\boldsymbol\\lambda|=\\sum_{j=1}^n\\lambda_j$. The identity pairing is $e_k=(1\\,2\\mid3\\,4\\mid\\cdots\\mid2k-1\\,\\,2k)$ on $\\{1,\\ldots,2k\\}$. Choose any pairing $m$ such that the union of the edges of $m$ and $e_k$ has alternating components of sizes $2\\lambda_1,\\ldots,2\\lambda_n$, with coincident edges counted as a doubled edge. Then\n$$\\vec H^{(bt)}_{g,n}(\\boldsymbol\\lambda)=\n\\frac{1}{\\prod_{j=1}^n\\lambda_j}\n\\sum_{\\substack{\\tau\\in\\mathrm{CMono}(m)\\\\\\ell(\\tau)=k+2g-2+n}}\n b^{\\operatorname{flip}(\\tau)}\\,t^{\\operatorname{hive}(\\tau)}.$$\n\nA sequence $\\tau=(\\tau_1,\\ldots,\\tau_r)$ is in $\\mathrm{CMono}(m)$ if $\\tau_j=(u_j\\,v_j)$ with $u_j<v_j$, the $v_j$ are odd and weakly increasing, $\\tau_1\\cdots\\tau_r\\cdot m=e_k$ under relabeling (rightmost transposition first), and the transpositions together with the involution of $e_k$ generate a transitive action on the labels. The hive number is the number of distinct $v_j$. To count flips, apply $\\tau_r,\\ldots,\\tau_1$ to $m$ in that order. Immediately before each swap, color the union of the current pairing and $e_k$ with alternating signs and give the largest label in each component positive sign. Count the swaps whose endpoints have opposite signs.",
@@ -36,7 +23,44 @@
           "title": "Coulter–Do 猜想 4.22：bt 单调赫尔维茨多项式的根交错",
           "value": "形式化固定了连通带权计数的定义，并精确表述单个部件增大时全部根按重数满足的弱交错关系。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "包括 g = 0、正的半整数亏格、单部件、单位部件、重复部件、负 b、空交换序列、常数零多项式、重根和弱不等式取等。n 和 k 至少为一，所以交换长度计算中的自然数减法与整数公式一致。",
+        "correspondence": {
+          "conclusion": "对每一个部件分别增加一，保持亏格、剖面长度和 b，以原多项式交错增量后的多项式。",
+          "correspondence": "各证据对从冻结英文题面定位参数、分对、coset-type、连通单调性、hive、翻转、权和、交错两分支及逐部件比较。式 (14) 和命题 4.18 将论文的多项式定义与冻结目标的有限求和相接。",
+          "definitions": "配对由无不动点对合表示，coset-type 由交替分量大小给出。交换的顺序、连通性、较大端点数及反向路径电荷决定有限带权多项式。交错谓词使用按重数列出的实根和常数与一次式的特例。",
+          "hypotheses": "任取非负半整数亏格、正整数长度、正整数部件的剖面，以及除零和负一外的任意实 b。两个比较对象各自使用符合其 coset-type 的匹配代表。",
+          "reviewer": "site-review-n9d70gl5ddGCgyHLMpwHeXE_YWVgAAyuLrWHhCbfyH0",
+          "scope": "核对范围为固定论文第一版、原始实施稿、修订发布请求、冻结 README 与 Target、登记快照和来源评审格式。Lean 对照为静态数学审阅。开放状态的判断以所核固定材料为限。",
+          "source_statement": "Coulter 与 Do，arXiv:2506.04002v1，2025 年 6 月 4 日，第 4.3 节猜想 4.22 及紧邻其前的交错定义，印刷页码和 PDF 页码均为 32。https://arxiv.org/pdf/2506.04002v1#page=32"
+        },
+        "dependencies": "冻结 Target 导入 Mathlib。数学对应依赖定义 2.2、3.8、4.1、4.8，式 (14) 及命题 4.18。命题 4.20 给正 b 时的次数与系数结果。第 32–33 页所报的有限数据是作者对猜想的计算证据。https://arxiv.org/pdf/2506.04002v1#page=29 https://arxiv.org/pdf/2506.04002v1#page=32 https://arxiv.org/pdf/2506.04002v1#page=33",
+        "domains": "G = 2g 取任意自然数，n 为正自然数，剖面是 Fin n 上的正自然数值函数，b 为限制域内的实数。以同一有限标签系统分别构造各剖面的匹配和交换序列，多项式变量是 t。",
+        "evidence": {
+          "audit_sha256": "c73a5f4adb190ebbcfdfebd2ce9a14ed096ba6b8ab3137c342f3ab9932c0db82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95517dcfebddff7527e626a90af38d8adc2eb5817ffd6bff962be9d5fe51e0ef"
+        },
+        "nonvacuity": "任意正剖面都有匹配代表。第 31 页表 2 和第 29 页初值涵盖从 (1) 到 (2) 的常数情形，以及从 (2) 到 (3) 的正次数且有共根的情形。两个例子均在原量词域内。",
+        "preparer": "site-publication-b214b4a17bf415f7d334354a188ffba005b893e5",
+        "reviewer": "site-review-n9d70gl5ddGCgyHLMpwHeXE_YWVgAAyuLrWHhCbfyH0",
+        "source_sha256": "b823d167ab183583ad9e118af1d5b8cce47dd5f8306b626c9db794a5609dfdad",
+        "target_digest": "bf4f04f6d8419de96645f7e5e37785d06424cb62648a7340d02682895c3df07a"
+      },
+      "source": {
+        "authors": [
+          "Xavier Coulter",
+          "Norman Do"
+        ],
+        "locator": "Section 4.3, p. 32, Conjecture 4.22 and the definition of interlacing immediately preceding it.",
+        "path": "README.md",
+        "prior_credit": "Coulter and Do proposed the full conjecture and reported numerical checks. Their earlier work with Ellena Moskovsky posed interlacing conjectures for the t-monotone family.",
+        "revision": "b214b4a17bf415f7d334354a188ffba005b893e5",
+        "sha256": "b823d167ab183583ad9e118af1d5b8cce47dd5f8306b626c9db794a5609dfdad"
+      },
+      "state": "ready",
+      "target_digest": "bf4f04f6d8419de96645f7e5e37785d06424cb62648a7340d02682895c3df07a"
     }
   }
 }
