@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "G = 0、奇数 G 即非整数半亏格、n = 1、部件等于一均纳入。n = 0 和零部件由前提排除。",
+      "clause": "parameter-domain",
+      "conclusion": "Lean 的参数域与猜想 4.22 及式 (14) 给定的参数域相同。",
+      "definitions": "G 与 g 通过 G = 2g 一一对应。Fin n → ℕ 表示有序的 n 元组。",
+      "dependencies": "采用式 (14) 下明确给出的半整数亏格范围。正 b 的命题 4.20 和第 32–33 页所列的有限检验范围均属于背景成果。",
+      "hypotheses": "0 < n、每一部件正、b ≠ 0、b ≠ -1。原文的“any value”涵盖所有满足这两项排除的实数，包含负数。",
+      "nonvacuity": "G = 1、n = 1、μ = (1)、b = 2 满足条件。取 b = -1/2 也合法。",
+      "quantifiers": "全称量化自然数 G、正整数 n、每项为正的 n 元组 μ，以及实数 b。两边共用同一组 G、n、b。",
+      "scope_and_credit": "README 第 24 行与 Target 第 102–106 行。第 27 页式 (14) 后的说明界定亏格，第 32 页猜想 4.22 界定其余参数。https://arxiv.org/pdf/2506.04002v1#page=27 https://arxiv.org/pdf/2506.04002v1#page=32",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 时只有标签 1 与 2，恒等配对是唯一分对。",
+      "clause": "pair-partition",
+      "conclusion": "取对合的二元轨道得到分对，反过来由每对中的另一个点恢复对合。恒等配对正是相邻奇偶标签的分对。",
+      "definitions": "(j,false) 对应 2j+1，(j,true) 对应 2j+2。identityPartner 变换布尔位。一般匹配为无不动点的对合。",
+      "dependencies": "Fin k × Bool 与 1 到 2k 的标签双射，以及对合的二元轨道。",
+      "hypotheses": "剖面长度和部件正性给 k ≥ 1。对合保证每个配偶的配偶是原点，无不动点保证每一对含两个标签。",
+      "nonvacuity": "任意 k 上的 identityPartner 都是无不动点对合，给出实际的匹配。",
+      "quantifiers": "对剖面总和 k 上的两个端点位置逐一编码。每个匹配是定义在全部 2k 个标签上的配偶函数。",
+      "scope_and_credit": "README 第 10 行的恒等配对句与 Target 第 5–19 行。对应 Coulter 与 Do 第 7 页定义 2.2。https://arxiv.org/pdf/2506.04002v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两种配对边重合形成二顶点分量，按一个部件一计。等价闭包只需记录可达性，重边的两个顶点仍保留。",
+      "clause": "coset-type",
+      "conclusion": "分量顶点数除以二所得的多重集恰是剖面的部件。索引允许相同大小的不同分量和任意部件排列。",
+      "definitions": "sameComponent 的等价闭包给出由两种配对边确定的相通关系。赋号同值当且仅当相通，索引 i 的纤维有 2μ i 个顶点。",
+      "dependencies": "两种匹配边各出现在每个顶点一次，故分量是偶长交替圈，重边是长度二的情形。",
+      "hypotheses": "所有部件为正，所以每个索引纤维非空。同值关系精确等于相通，给出纤维和分量的一一对应。",
+      "nonvacuity": "按各部件的大小对恒等边分块。在每块内把每条恒等边的第二端与下一条恒等边的第一端循环配对，得到该块唯一的交替分量。每个正整数剖面及其增量剖面均可如此实现。",
+      "quantifiers": "两个待比较剖面的任意匹配各有一个分量到部件索引的赋号见证。",
+      "scope_and_credit": "README 第 10 行选择匹配的句子与 Target 第 21–30 行。对应第 8 页 coset-type 定义及第 29 页命题 4.18 的任意代表。https://arxiv.org/pdf/2506.04002v1#page=8 https://arxiv.org/pdf/2506.04002v1#page=29",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许重复的较大标签和重复的交换。空序列须有 m = e_k，且 e_k 的对合须已传递，在正 k 下等价于 k = 1。",
+      "clause": "connected-monotone",
+      "conclusion": "筛选得到定义 3.8 所要求的连通单调分解。每项较小端在前使一个交换只有一个编码，序列的位置保留先后次序。",
+      "definitions": "交换的两点按 pointLabel 严格递增排列，第二端布尔位为 false 恰好对应奇数标签。Monotone 要求第二端标签随序列索引弱递增。afterPrefix 每次以交换 σ 共轭当前配偶映射。",
+      "dependencies": "Target 第 34–44 行的前缀递归用 Equiv.swap 实现交换。计算完整前缀时每个递归步索引均小于 r。",
+      "hypotheses": "每个交换自逆。正向从 e_k 依次施加 τ₁ 到 τᵣ 得 τᵣ⋯τ₁·e_k，等于 m 当且仅当 τ₁⋯τᵣ·m = e_k。等价闭包的一步是施加恒等配对的对合或某个交换，生成的可达性恰为这些生成元的轨道关系。",
+      "nonvacuity": "k = 2 时 τ₁ = (1 3) 从 e₂ 得到 (1 4 | 2 3)。交换连通两个恒等边，满足全部筛选条件。",
+      "quantifiers": "对每个长度 r 的有序交换序列逐项检查两端，对所有标签对检查是否同属一个轨道。",
+      "scope_and_credit": "README 第 16 行首句与 Target 第 46–54 行。对应第 18 页定义 3.8 的奇数上端、乘积和传递性。https://arxiv.org/pdf/2506.04002v1#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空序列的像为空。多个位置出现同一第二端时只计一次。",
+      "clause": "hive-statistic",
+      "conclusion": "该基数正是 t 的指数。",
+      "definitions": "Finset.image 的基数是不同第二端点的数目。标签双射保证这也等于不同第二端标签的数目。",
+      "dependencies": "有限像集和 pointLabel 的单射性。",
+      "hypotheses": "连通单调筛选已按每个交换的两端大小确定第二端。",
+      "nonvacuity": "有一个交换 (1 3) 时 hive = 1，两次出现同一交换时仍是 1。",
+      "quantifiers": "对序列的所有 r 个位置取第二端点的像。",
+      "scope_and_credit": "README 第 16 行的 hive 句与 Target 第 70–71 行。对应定义 3.8 的不同较大标签数。https://arxiv.org/pdf/2506.04002v1#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重边分量有一正一负。空序列的翻转数为零。若交换只交换当前同一对的两端，配对保持原状且端点异号，计一次翻转。",
+      "clause": "flip-statistic",
+      "conclusion": "第 i 次计数当且仅当源配对中该交换两端异号。移去较高编号的独立恒等边保留所查分量的最大点及颜色，所以整张图的检查等价于论文路径在该层的检查。B 边权为一，计异号的 A 边正好给出 b 的指数。",
+      "definitions": "从 m 逆序撤销交换时，第 i 个零起点位置的源配对是正向前缀 i+1 的结果。两种配对边都要求异色，分量最大标签固定为正色。每个偶圈可交替着色，最大点的颜色唯一确定该分量的两色分配。",
+      "dependencies": "使用 Target 第 34–44 行的共轭前缀、第 21–24 行的同分量关系及奇偶交替圈的唯一归一化着色。",
+      "hypotheses": "前缀每步共轭匹配，因此始终是无不动点对合。反向处理较大标签为 2j−1 的交换时，正向前缀只用不超过该标签的交换，更高编号的恒等边都保持独立。",
+      "nonvacuity": "从 e₂ 施加 (1 3) 后的配对为 (1 4 | 2 3)。逆向源图以 4 为正，1 和 3 同为负，这一步的因子为一。",
+      "quantifiers": "对所有交换位置检查该步源配对。每个源配对的电荷条件覆盖所有顶点及所有交替分量。",
+      "scope_and_credit": "README 第 16 行的翻转三句与 Target 第 56–68 行。定义 4.1 给电荷及边权，第 22 页给 A、B 边，第 25 页定义 4.8 给路径翻转数。https://arxiv.org/pdf/2506.04002v1#page=21 https://arxiv.org/pdf/2506.04002v1#page=22 https://arxiv.org/pdf/2506.04002v1#page=25",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 0 时只有空序列，仍须过连通筛选。若无合格序列则和为零。每项权在实数环中求值，允许符号和抵消。",
+      "clause": "connected-enumeration",
+      "conclusion": "这就是命题 4.18 中连通型带权公式。其对任何同一 coset-type 的匹配都给出同一剖面多项式，因此两边分别全称量化匹配代表保留原文命题。",
+      "definitions": "总和 k = ∑ μ i，长度 r = k + G + n − 2。全体 Fin r → Transposition k 的函数枚举所有长度 r 的序列，过滤后逐项加上 b 的翻转次幂乘以 t 的 hive 次幂，再乘部件实数乘积的倒数。",
+      "dependencies": "依赖连通单调筛选、翻转数、hive 数和 Mathlib 的实系数多项式。命题 4.18 提供定义等价和代表无关性。式 (14) 的定义先给出参数多项式，有限带权式可在允许的实 b 处求值。",
+      "hypotheses": "n 和所有部件正，故 k + n ≥ 2，自然数减法恰给出整数公式的非负长度。所有部件正也保证实数分母非零。",
+      "nonvacuity": "g = 0、μ = (1) 时空序列给 1。g = 0、μ = (2) 时选 m = (1 4 | 2 3)，唯一合格一步为 (1 3)，权重 t，除以部件二得到 t/2。",
+      "quantifiers": "对每个适用的剖面、亏格、实参数和匹配代表计算有限和。",
+      "scope_and_credit": "README 第 11–14 行的整条公式与 Target 第 73–84 行。第 27 页式 (14) 给连通型生成函数，第 29–30 页命题 4.18 给展开。第 31 页表 2 左侧标量是部件乘积，故表中的 t 对应 μ = (2) 的 t/2。https://arxiv.org/pdf/2506.04002v1#page=27 https://arxiv.org/pdf/2506.04002v1#page=29 https://arxiv.org/pdf/2506.04002v1#page=30 https://arxiv.org/pdf/2506.04002v1#page=31",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C 0 允许作为 P。Q 为零或常数时自然次数为零，不满足此分支。一次实多项式自动有唯一实根。",
+      "clause": "constant-linear-case",
+      "conclusion": "常数与一次式的配对满足特殊约定。常数分支不额外要求根。",
+      "definitions": "C c 表示常数多项式。Q.natDegree = 1 强制 Q 有非零的一次项，且没有次数更高的项。",
+      "dependencies": "Mathlib 的 Polynomial.C 与 natDegree，及命题 4.18、表 2 和推论 4.16 的单部件初值。",
+      "hypotheses": "常数 c 可取零。第 32 页的 affine 在第 5 页明确的次数差一语境中读作一次式。",
+      "nonvacuity": "g = 0、μ = (1) 时 P = 1 与 Q = t/2。g = 1/2、μ = (1) 时 k = 1 上没有合法交换，P = 0，表 2 给 Q = bt/2。允许的 b 保证后者一次。",
+      "quantifiers": "存在实数 c 使 P = C c，并要求 Q 的自然次数为一。",
+      "scope_and_credit": "README 第 7 行的常数分支与 Target 第 94–96 行。对应第 32 页猜想前的约定和第 5 页的次数差一说明。https://arxiv.org/pdf/2506.04002v1#page=5 https://arxiv.org/pdf/2506.04002v1#page=29 https://arxiv.org/pdf/2506.04002v1#page=31 https://arxiv.org/pdf/2506.04002v1#page=32",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 1 时检查一个夹逼。允许端点相等、重根和两个多项式共根。",
+      "clause": "positive-degree-interlacing",
+      "conclusion": "不等式把每个 P 根夹在相邻的 Q 根之间。反过来，实系数多项式的全部根实且按该序排列时，用根的重数和各自首项系数还原这两个乘积。",
+      "definitions": "Target 第 89–92 行的实线性因子乘积，每项首一且次数一，非零的 c 与 e 保证次数分别恰为 d、d+1。每项出现一次便给相应根贡献一次重数，同值出现多次就累计重数。",
+      "dependencies": "实多项式因子定理、实数域上首一线性因子乘积的次数及重数、Fin 的相邻索引。",
+      "hypotheses": "两列均弱递增。j.castSucc 和 j.succ 是长一位的 Q 根列中的两个相邻位置。",
+      "nonvacuity": "g = 0 时从 μ = (2) 到 μ = (3)，表 2 给 t/2 与 (t²+t)/3，根 0 介于 −1 和 0 之间，右端取等。",
+      "quantifiers": "存在正整数 d、分别长 d 和 d+1 的实根列，以及两个非零实首项系数。条件覆盖 Fin d 上每个 j。",
+      "scope_and_credit": "README 第 7–8 行的正次数分支与 Target 第 97–100 行。等价于第 32 页依次列出的次数、实根及弱交错三项。https://arxiv.org/pdf/2506.04002v1#page=31 https://arxiv.org/pdf/2506.04002v1#page=32",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时只比较唯一部件的增量。相等部件可在不同索引分别增加，所得剖面类型可以相同。",
+      "clause": "each-part-increment",
+      "conclusion": "逐一比较原多项式与每个单部件增量多项式。交错方向为 P 交错 Q，Q 的根在夹逼式中占两端。",
+      "definitions": "Target 第 86–87 行仅在 j = i 时加一。增加后长度仍为 n，总大小从 k 增至 k+1，增量剖面的匹配载体和类型按新部件计算。",
+      "dependencies": "依赖 incrementPart、代表无关的连通型多项式和两个交错分支。逐索引比较不要求部件排序，也不要求事先证明猜想 4.21。",
+      "hypotheses": "两个独立的 hasCosetType 前提选择各自的合法匹配。部件增加保持正性，新的剖面也可按恒等边分块构造一个匹配。",
+      "nonvacuity": "μ = (1,2) 时分别得到 (2,2) 与 (1,3)。两种比较的原剖面相同，并且各有可构造的匹配。",
+      "quantifiers": "对每个 i : Fin n 和原剖面、增量剖面的每对合法代表都断言 P 交错 Q。各 i 共用已选定的 G、n、μ、b。",
+      "scope_and_credit": "README 第 5 行与 Target 第 107–110 行。第 32 页猜想 4.22 明列 n 个增量多项式。第 5 页 Conjecture C 把该比较和 4.21 的单个多项式实根性列为两项。https://arxiv.org/pdf/2506.04002v1#page=5 https://arxiv.org/pdf/2506.04002v1#page=32",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "95517dcfebddff7527e626a90af38d8adc2eb5817ffd6bff962be9d5fe51e0ef",
+  "repository": "lean4human/L4H-20261214-121836-B3E3-InterlacingOfMonotoneHurwitzPolynomials",
+  "reviewer_operation": "site-review-n9d70gl5ddGCgyHLMpwHeXE_YWVgAAyuLrWHhCbfyH0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结坐标为修订 1、提交 b214b4a17bf415f7d334354a188ffba005b893e5。登记及评审坐标均关联永久题号 L4H-20261214-121836-B3E3-InterlacingOfMonotoneHurwitzPolynomials。冻结 README 第 1、5–16、20、24 行的标题、陈述、来源和假设与登记及修订发布请求逐字一致。请求和登记的中英文翻译在标题、陈述、来源及假设上逐字一致，登记另含学科元数据。冻结 Target 的 UTF-8 字节（包括末尾换行）、修订实施件的 Target 及修订请求、实际发送请求和登记中的解码 Lean 文本完全一致。其 SHA-256 为 bf4f04f6d8419de96645f7e5e37785d06424cb62648a7340d02682895c3df07a，与冻结评审坐标一致。相对原实施稿，Lean 文本只改了第 94 行的文档注释，注释现用常数构造与 Q 的自然次数写出约定。两份发布请求的原题、假设、引文和名称归属一致。固定 PDF 的 SHA-256 为 130a5da85a71fa938faf8eef26c73431bae70da0405692822a0b335a7aa140b8，与原实施件的 SHA256SUMS 一致。\n\n第 32 页猜想 4.22 的原句合并换行并把公式转写为 KaTeX 如下。“Conjecture 4.22 (Interlacing). For $g\\ge0$, $n\\ge1$, $\\mu_1,\\ldots,\\mu_n\\ge1$ and any value of $b\\in\\mathbb R\\setminus\\{0,-1\\}$, the $bt$-monotone Hurwitz number $\\vec H^{(bt)}_{g,n}(\\mu_1,\\ldots,\\mu_n)$ interlaces each of the $n$ polynomials $\\vec H^{(bt)}_{g,n}(\\mu_1+1,\\mu_2,\\ldots,\\mu_n),\\ \\vec H^{(bt)}_{g,n}(\\mu_1,\\mu_2+1,\\ldots,\\mu_n),\\ \\ldots,\\ \\vec H^{(bt)}_{g,n}(\\mu_1,\\mu_2,\\ldots,\\mu_n+1)$.” 紧前的三项给出相差一次的正次数、按重数列出的全部实根以及弱夹逼，紧接着约定 “By convention, we also say that a polynomial $P$ interlaces a polynomial $Q$ if $P$ is constant and $Q$ is affine.” 第 5 页给出次数差一的总体表述，支持此处将 affine 取作一次式。第 27 页式 (14) 后规定 g 遍历非负半整数，命题 4.18 展开连通型计数并允许任意同型匹配。冻结题面中的双配对重边、奇数且弱递增的较大端、反向源图的正负配色和权分别对应第 7–8 页、第 18 页、第 21 及 25 页、第 29–30 页。https://arxiv.org/pdf/2506.04002v1#page=5 https://arxiv.org/pdf/2506.04002v1#page=7 https://arxiv.org/pdf/2506.04002v1#page=8 https://arxiv.org/pdf/2506.04002v1#page=18 https://arxiv.org/pdf/2506.04002v1#page=21 https://arxiv.org/pdf/2506.04002v1#page=25 https://arxiv.org/pdf/2506.04002v1#page=27 https://arxiv.org/pdf/2506.04002v1#page=29 https://arxiv.org/pdf/2506.04002v1#page=32\n\n论文首页署名为 Xavier Coulter 和 Norman Do，版本日期为 2025 年 6 月 4 日。冻结 README 第 20 行、登记 authors 和 original-conjecture 的 origin.proposers 归功相同，年份为 2025。登记第二条引用归于同两位作者的命题 4.18。第三条引用对应论文参考文献 [14]，为 Xavier Coulter、Norman Do 和 Ellena Moskovsky 的 arXiv:2308.04015。第 32–33 页将前期 t 单调族的根与交错猜想归于这三人的合著，将 bt 单调族的猜想 4.21、4.22 和本论文的计算检验归于本文两位作者。论文报告超过 4000 组独立检查，每组使用 b 为 −5、−4、−3、−2、1、2、3、4、5。所列三组亏格最高分别为 3/2、7/2、11/2，均取 n ≤ 5，对应的原剖面总大小上限分别为 16、14、12。所核固定材料中，4.22 仍以猜想陈述，4.20 的正 b 次数和系数性质以及 4.21 的实根性猜想均有各自的编号和范围。https://arxiv.org/pdf/2506.04002v1#page=1 https://arxiv.org/pdf/2506.04002v1#page=29 https://arxiv.org/pdf/2506.04002v1#page=32 https://arxiv.org/pdf/2506.04002v1#page=33 https://arxiv.org/pdf/2506.04002v1#page=39 https://arxiv.org/abs/2308.04015\n\n证据结构按 Daugherty 猜想 6.2 的实际成功请求核对。该参考请求的评审响应为 HTTP 200，披露回执记录 accepted，评审回读为 submitted。此处 proposal 与 audit 沿用该请求的字段和枚举，包括 audit.disposition 的 supported 和逐项 verdict 的 matches。评审提交程序再从冻结坐标及登记流程接入修订号、目标摘要和代理披露。每个 excerpt 和 lean_fragment 都在各自的冻结文件中逐字连续命中。",
+  "source_digest": "b823d167ab183583ad9e118af1d5b8cce47dd5f8306b626c9db794a5609dfdad",
+  "target_id": "proposition"
+}
