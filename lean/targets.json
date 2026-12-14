@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-121836-B3E3-InterlacingOfMonotoneHurwitzPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bf4f04f6d8419de96645f7e5e37785d06424cb62648a7340d02682895c3df07a",
+      "source": {
+        "revision": "b214b4a17bf415f7d334354a188ffba005b893e5",
+        "path": "README.md",
+        "sha256": "b823d167ab183583ad9e118af1d5b8cce47dd5f8306b626c9db794a5609dfdad",
+        "authors": [
+          "Xavier Coulter",
+          "Norman Do"
+        ],
+        "locator": "Section 4.3, p. 32, Conjecture 4.22 and the definition of interlacing immediately preceding it.",
+        "prior_credit": "Coulter and Do proposed the full conjecture and reported numerical checks. Their earlier work with Ellena Moskovsky posed interlacing conjectures for the t-monotone family."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $i\\in\\{1,\\ldots,n\\}$, conjecturally the polynomial $P(t)=\\vec H^{(bt)}_{g,n}(\\boldsymbol\\mu)$ interlaces $Q(t)=\\vec H^{(bt)}_{g,n}(\\boldsymbol\\mu+\\mathbf e_i)$. Here $\\mathbf e_i$ increments only the $i$th entry.\n\nInterlacing means that $P$ is constant (including zero) and $Q$ has degree one, or that for some integer $d\\ge1$, $P$ and $Q$ have degrees $d$ and $d+1$ and all their roots are real. In the second case, their roots $a_1\\le\\cdots\\le a_d$ and $z_1\\le\\cdots\\le z_{d+1}$, listed with multiplicity, satisfy\n$$z_j\\le a_j\\le z_{j+1}\\qquad (1\\le j\\le d).$$\n\nFor a profile $\\boldsymbol\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$, let $k=|\\boldsymbol\\lambda|=\\sum_{j=1}^n\\lambda_j$. The identity pairing is $e_k=(1\\,2\\mid3\\,4\\mid\\cdots\\mid2k-1\\,\\,2k)$ on $\\{1,\\ldots,2k\\}$. Choose any pairing $m$ such that the union of the edges of $m$ and $e_k$ has alternating components of sizes $2\\lambda_1,\\ldots,2\\lambda_n$, with coincident edges counted as a doubled edge. Then\n$$\\vec H^{(bt)}_{g,n}(\\boldsymbol\\lambda)=\n\\frac{1}{\\prod_{j=1}^n\\lambda_j}\n\\sum_{\\substack{\\tau\\in\\mathrm{CMono}(m)\\\\\\ell(\\tau)=k+2g-2+n}}\n b^{\\operatorname{flip}(\\tau)}\\,t^{\\operatorname{hive}(\\tau)}.$$\n\nA sequence $\\tau=(\\tau_1,\\ldots,\\tau_r)$ is in $\\mathrm{CMono}(m)$ if $\\tau_j=(u_j\\,v_j)$ with $u_j<v_j$, the $v_j$ are odd and weakly increasing, $\\tau_1\\cdots\\tau_r\\cdot m=e_k$ under relabeling (rightmost transposition first), and the transpositions together with the involution of $e_k$ generate a transitive action on the labels. The hive number is the number of distinct $v_j$. To count flips, apply $\\tau_r,\\ldots,\\tau_1$ to $m$ in that order. Immediately before each swap, color the union of the current pairing and $e_k$ with alternating signs and give the largest label in each component positive sign. Count the swaps whose endpoints have opposite signs.",
+          "title": "Coulter–Do Conjecture 4.22 on interlacing of bt-monotone Hurwitz polynomials",
+          "value": "A formal statement fixes the connected weighted enumeration and the weak ordering of all roots with multiplicities when a single part grows."
+        },
+        "zh": {
+          "statement": "对于每个 $i\\in\\{1,\\ldots,n\\}$，猜想多项式 $P(t)=\\vec H^{(bt)}_{g,n}(\\boldsymbol\\mu)$ 与 $Q(t)=\\vec H^{(bt)}_{g,n}(\\boldsymbol\\mu+\\mathbf e_i)$ 的根交错，此处 $\\mathbf e_i$ 只将第 $i$ 个部件加一。\n\n交错指 $P$ 为常数（含零多项式）且 $Q$ 为一次多项式，或者存在整数 $d\\ge1$，使 $P$ 与 $Q$ 的次数分别为 $d$ 与 $d+1$，且全部根为实数。后一种情况下，按重数排列两者的根 $a_1\\le\\cdots\\le a_d$ 和 $z_1\\le\\cdots\\le z_{d+1}$，要求\n$$z_j\\le a_j\\le z_{j+1}\\qquad (1\\le j\\le d).$$\n\n给定部件序列 $\\boldsymbol\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$，记 $k=|\\boldsymbol\\lambda|=\\sum_{j=1}^n\\lambda_j$。令 $e_k=(1\\,2\\mid3\\,4\\mid\\cdots\\mid2k-1\\,\\,2k)$ 为 $\\{1,\\ldots,2k\\}$ 的恒等配对。任取一个配对 $m$，使 $m$ 与 $e_k$ 的边并集的各交替连通分量大小为 $2\\lambda_1,\\ldots,2\\lambda_n$，重合的边按双边计。定义\n$$\\vec H^{(bt)}_{g,n}(\\boldsymbol\\lambda)=\n\\frac{1}{\\prod_{j=1}^n\\lambda_j}\n\\sum_{\\substack{\\tau\\in\\mathrm{CMono}(m)\\\\\\ell(\\tau)=k+2g-2+n}}\n b^{\\operatorname{flip}(\\tau)}\\,t^{\\operatorname{hive}(\\tau)}.$$\n\n这里 $\\tau=(\\tau_1,\\ldots,\\tau_r)$ 属于 $\\mathrm{CMono}(m)$，是指每个 $\\tau_j=(u_j\\,v_j)$ 满足 $u_j<v_j$，各 $v_j$ 为弱递增的奇数，且重新标记配对后有 $\\tau_1\\cdots\\tau_r\\cdot m=e_k$（最右侧的交换最先作用）。此外，这些交换与 $e_k$ 对应的对合必须在标签集合上生成传递作用。蜂巢数 $\\operatorname{hive}(\\tau)$ 是不同的 $v_j$ 的个数。计算翻转数时，依次对 $m$ 施行 $\\tau_r,\\ldots,\\tau_1$。每次交换前，对当前配对与 $e_k$ 的边并集交替赋予正负号，使每个连通分量中最大的标签为正。翻转数 $\\operatorname{flip}(\\tau)$ 等于端点异号的交换次数。",
+          "title": "Coulter–Do 猜想 4.22：bt 单调赫尔维茨多项式的根交错",
+          "value": "形式化固定了连通带权计数的定义，并精确表述单个部件增大时全部根按重数满足的弱交错关系。"
+        }
+      }
+    }
+  }
 }
