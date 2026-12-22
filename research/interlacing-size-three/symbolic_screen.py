@@ -24,8 +24,8 @@ def has_positive_value(polynomial):
                  if polynomial.eval(value) != 0)
     return polynomial.eval(probe) > 0
 
-firsts, seconds = coefficients(3, 12), coefficients(4, 13)
-checks = 0
+firsts, seconds = coefficients(3, 24), coefficients(4, 25)
+checks = set()
 for length, table in firsts.items():
     for profile, data in table.items():
         genus_twice = length + 2 - 3 - len(profile)
@@ -49,7 +49,19 @@ for length, table in firsts.items():
             if has_positive_value(score):
                 raise ValueError(("interlacing", profile, increment, genus_twice,
                                   (p1, p2), (q1, q2, q3)))
-            checks += 1
+            checks.add((profile, increment, genus_twice))
             if genus_twice <= 1:
                 print(profile, increment, genus_twice, "normalized sign polynomial", score.factor_list())
-print("All-real sign screens", checks)
+expected = {
+    (profile, increment, genus_twice)
+    for profile, increment, limit in (
+        ((3,), (4,), 22),
+        ((1, 2), (2, 2), 21),
+        ((1, 2), (1, 3), 21),
+        ((1, 1, 1), (1, 1, 2), 20),
+    )
+    for genus_twice in range(limit + 1)
+}
+assert checks == expected
+print("All-real sign screens", len(checks))
+print("Screens at G >= 10", sum(genus_twice >= 10 for _, _, genus_twice in checks))
